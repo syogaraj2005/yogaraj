@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Profile</title>
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+
+<style>
+/* MODERN RESET & VARIABLES */
+:root {
+    --primary: #38bdf8;
+    --accent: #f97316;
+    --bg-dark: #0f172a;
+    --glass-white: rgba(255, 255, 255, 0.95); /* Bright white for content */
+    --border: rgba(0, 0, 0, 0.05);
+    --text-dark: #334155;
+    --text-slate: #64748b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body { background: #f1f5f9; color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+
+/* NAVBAR - Uber Style Glass */
+/* --- NEW FLOATING CAPSULE NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 20px; /* Top-la irundhu chinna gap */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            height: 65px;
+            background: rgba(255, 255, 255, 0.7); /* Modern Glass Effect */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 100px; /* Full capsule shape */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            z-index: 2000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hover effect for the whole bar */
+        .navbar:hover {
+            width: 92%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .navbar-brand span {
+            color: var(--primary);
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar a {
+            color: var(--text-slate);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        /* Hover effect for individual links */
+        .navbar a:hover {
+            color: var(--primary);
+            background: rgba(14, 165, 233, 0.08); /* Subtle blue tint */
+        }
+
+        .divider {
+            height: 15px;
+            width: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            margin: 0 8px;
+        }
+
+        /* Adjust main content padding since nav is now floating */
+        .main { padding-top: 130px !important; }
+
+        @media(max-width: 850px) {
+            .navbar { width: 95%; padding: 0 20px; height: 60px; }
+            .navbar a { font-size: 11px; padding: 8px 12px; }
+            .divider { display: none; }
+        }
+
+/* HERO BACKGROUND - Model Image Style */
+.main {
+    padding: 0; /* Remove padding to allow hero image to touch edges */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Background image part */
+.main::before {
+    content: '';
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+    position: absolute;
+    top: 0; left: 0; z-index: -1;
+}
+
+/* PROFILE CARD - Overlapping Header */
+.card {
+    width: 100%;
+    max-width: 900px; /* Wider card as per model image */
+    background: #fff;
+    margin-top: 250px; /* Pulls card up to overlap the image */
+    padding: 60px 40px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+}
+
+/* PROFILE IMAGE - Floating Circle */
+.profile-img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #fff;
+    position: absolute;
+    top: -80px; /* Floats half inside and half outside the card */
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 60px; /* Space for the floating image */
+    margin-bottom: 5px;
+    color: #333;
+}
+
+/* DETAILS SECTION */
+p { margin: 5px 0; font-size: 15px; color: var(--text-slate); }
+p b { color: #333; font-weight: 600; margin-right: 5px; }
+
+hr { border: none; height: 1px; background: #eee; margin: 30px 0; }
+
+/* INPUTS - Modern Light Theme */
+input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 18px;
+    margin: 10px auto;
+    display: block;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    color: #333;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus { border-color: var(--primary); background: #fff; }
+
+/* BUTTONS */
+button {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px;
+    background: #000; /* Black button like professional material kits */
+    border: none;
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin: 10px auto;
+    transition: 0.3s;
+}
+
+button:hover { background: #333; transform: translateY(-2px); }
+
+/* UPLOAD FORM Specifics */
+form[action="/upload"] { margin-bottom: 20px; }
+form[action="/upload"] input[type="file"] { border: none; background: transparent; padding: 0; }
+
+/* LOGOUT */
+.logout {
+    background: transparent;
+    border: 1px solid #ff4444;
+    color: #ff4444;
+}
+
+.logout:hover { background: #ff4444; color: white; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: white;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    background: black;
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px){
+    .card { width: 95%; margin-top: 200px; padding: 50px 20px; }
+    .navbar { justify-content: center; padding: 15px; }
+    .divider { margin: 0 5px; }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+   <nav class="navbar">
+        <div class="navbar-brand">RideX<span> TN Pro</span></div>
+        
+        <div class="nav-group">
+            <a href="/home">Home</a>
+            <span class="divider"></span>
+            <a href="/tracking">Tracking</a>
+            <span class="divider"></span>
+            <a href="/customers">Customers</a>
+            <span class="divider"></span>
+            <a href="/history">History</a>
+            <span class="divider"></span>
+            <a href="/profile">Profile</a>
+        </div>
+    </nav>
+
+<div class="main">
+
+<div class="card">
+
+<h2>👤 Profile</h2>
+
+<!-- IMAGE -->
+<img src="/static/uploads/{{ user[4] if user[4] else 'default.png' }}" class="profile-img">
+
+<!-- UPLOAD -->
+<form action="/upload" method="POST" enctype="multipart/form-data">
+<input type="file" name="file" required>
+<button>Upload Photo</button>
+</form>
+
+<hr style="margin:20px 0;">
+
+<!-- USER DETAILS -->
+<p><b>Name:</b> {{ user[1] }}</p>
+<p><b>Email:</b> {{ user[2] }}</p>
+
+<hr style="margin:20px 0;">
+
+<!-- CHANGE PASSWORD -->
+<form action="/change_password" method="POST">
+<input type="password" name="password" placeholder="New Password" required>
+<button>Change Password</button>
+</form>
+
+<!-- LOGOUT -->
+<button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div class="social-wrapper">
+    <a href="https://www.instagram.com/_syr_1024_/" class="social-icon ig" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.linkedin.com/in/yogaraj-s2005/" class="social-icon ln" target="_blank">
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+    <a href="https://github.com/syogaraj2005" class="social-icon gh" target="_blank">
+        <i class="fab fa-github"></i>
+    </a>
+
+</div>
+
+<style>
+    .social-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .social-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f8fafc; /* Light Grey Background */
+        color: #64748b;    /* Slate Grey Icon */
+        border-radius: 50%;
+        text-decoration: none;
+        font-size: 18px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* HOVER EFFECTS - Individual Brand Colors */
+    .social-icon:hover {
+        transform: translateY(-5px);
+        color: white;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* FACEBOOK */
+    .social-icon.fb:hover {
+        background: #1877F2;
+        border-color: #1877F2;
+    }
+
+    /* TWITTER / X */
+    .social-icon.tw:hover {
+        background: #1DA1F2;
+        border-color: #1DA1F2;
+    }
+
+    /* INSTAGRAM */
+    .social-icon.ig:hover {
+        background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        border-color: #e6683c;
+    }
+
+    /* LINKEDIN */
+    .social-icon.ln:hover {
+        background: #0A66C2;
+        border-color: #0A66C2;
+    }
+
+    /* GITHUB */
+    .social-icon.gh:hover {
+        background: #333;
+        border-color: #333;
+    }
+</style>
+<footer>
+© 2026 RideX Pro Mobility System | Built by Yogaraj S.
+</footer>
+
+<script>
+
+function logout(){
+    if(confirm("Are you sure you want to logout?")){
+        window.location.href="/logout";
+    }
+}
+
+</script>
+
+</body>
+</html>

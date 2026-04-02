@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>History</title>
+<link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+
+<style>
+/* MODERN DASHBOARD VARIABLES (Untitled UI Style) */
+:root {
+    --primary: #7F56D9;    /* Purple Accent from Image */
+    --accent: #f97316; 
+    --bg-light: #F9FAFB;
+    --text-main: #101828;  /* Deep Navy for text */
+    --text-slate: #667085; /* Secondary text */
+    --border: #EAECF0;     /* Subtle border from image */
+    --glass-white: rgba(255, 255, 255, 0.95);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND IMAGE LAYER - Same as Profile model */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 350px;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+    z-index: -1;
+}
+
+/* NAVBAR - White Glass Effect */
+/* --- NEW FLOATING CAPSULE NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 20px; /* Top-la irundhu chinna gap */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            height: 65px;
+            background: rgba(255, 255, 255, 0.7); /* Modern Glass Effect */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 100px; /* Full capsule shape */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            z-index: 2000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hover effect for the whole bar */
+        .navbar:hover {
+            width: 92%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .navbar-brand span {
+            color: var(--primary);
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar a {
+            color: var(--text-slate);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        /* Hover effect for individual links */
+        .navbar a:hover {
+            color: var(--primary);
+            background: rgba(14, 165, 233, 0.08); /* Subtle blue tint */
+        }
+
+
+
+        .divider {
+            height: 15px;
+            width: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            margin: 0 8px;
+        }
+
+        /* Adjust main content padding since nav is now floating */
+        .main { padding-top: 130px !important; }
+
+        @media(max-width: 850px) {
+            .navbar { width: 95%; padding: 0 20px; height: 60px; }
+            .navbar a { font-size: 11px; padding: 8px 12px; }
+            .divider { display: none; }
+        }
+/* MAIN CONTENT - Overlapping White Card */
+.main {
+    padding: 150px 5% 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* THE DASHBOARD CONTAINER CARD */
+.main::after {
+    content: "";
+    position: absolute;
+    top: 220px; left: 5%; right: 5%;
+    bottom: 50px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    z-index: -1;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff; /* Title on top of image */
+    margin-bottom: 40px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: 50px;
+    margin-bottom: 20px;
+}
+
+/* TABLE UPGRADE - EXACT UNTITLED UI MODEL */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+th {
+    padding: 14px 24px;
+    background: #F9FAFB;
+    color: var(--text-slate);
+    text-transform: capitalize;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+td {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-main);
+}
+
+tr:hover td { background: #F9FAFB; }
+
+/* Timeline Events as Cards */
+.event {
+    background: #ffffff;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    font-size: 14px;
+    color: var(--text-main);
+    transition: 0.2s;
+}
+
+.event:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: white;
+    font-size: 13px;
+    background: black;
+    margin-top: 50px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .navbar { justify-content: center; padding: 15px; }
+    h1 { font-size: 24px; }
+    table { font-size: 12px; }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-brand">RideX<span> TN Pro</span></div>
+        
+        <div class="nav-group">
+            <a href="/home">Home</a>
+            <span class="divider"></span>
+            <a href="/tracking">Tracking</a>
+            <span class="divider"></span>
+            <a href="/customers">Customers</a>
+            <span class="divider"></span>
+            <a href="/history">History</a>
+            <span class="divider"></span>
+            <a href="/profile">Profile</a>
+        </div>
+    </nav>
+
+
+<div class="main">
+
+<h1>📜 Customer History</h1>
+
+<!-- TABLE -->
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Mobile</th>
+<th>Amount</th>
+<th>Location</th>
+</tr>
+
+{% for row in data %}
+<tr>
+<td>{{row[0]}}</td>
+<td>{{row[1]}}</td>
+<td>{{row[2]}}</td>
+<td>{{row[3]}}</td>
+<td>{{row[4]}}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<!-- ACTIVITY TIMELINE -->
+<div class="timeline">
+<h2>🕒 Activity Timeline</h2>
+
+{% for row in data %}
+<div class="event">
+✔ {{ row[0] }} from {{ row[3] }} added with ₹{{ row[2] }} <br>
+🗓 {{ row[4] }}
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+
+<footer>
+© 2026 RideX Pro Mobility System | Built by Yogaraj S.
+</footer>
+
+</body>
+</html>

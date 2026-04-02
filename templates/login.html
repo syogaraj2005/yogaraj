@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideX TN Pro | Premium Login</title>
+    
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=2000') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            padding: 40px;
+            align-items: center;
+        }
+
+        /* LEFT SIDE - WELCOME SECTION */
+        .welcome-section {
+            flex: 1.2;
+            padding-right: 50px;
+        }
+
+        .welcome-section h1 {
+            font-size: 70px;
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .welcome-section p {
+            font-size: 16px;
+            max-width: 500px;
+            opacity: 0.8;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* TYPEWRITER & SOCIAL ICONS GROUP */
+        .dev-container {
+            margin-top: 40px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ff5722;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            min-height: 30px;
+        }
+
+        .cursor {
+            color: white;
+            font-weight: 300;
+            animation: blink 0.7s infinite;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            color: rgba(255,255,255,0.6);
+            font-size: 24px;
+            transition: 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Brand Colors on Hover */
+        .social-icons a:hover .fa-github { color: white; }
+        .social-icons a:hover .fa-linkedin-in { color: rgb(13, 86, 188); }
+        .social-icons a:hover .fa-instagram { color: #cc0e9a; }
+
+        /* RIGHT SIDE - AUTH PANELS */
+        .auth-panel {
+            flex: 0.8;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .auth-panel h2 { font-size: 32px; margin-bottom: 30px; text-align: center; }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 13px; margin-bottom: 8px; color: #ccc; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 4px;
+            border: none;
+            background: white;
+            color: #333;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin: 15px 0;
+            color: #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ff5722;
+            border: none;
+            color: white;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover { background: #e64a19; transform: translateY(-2px); }
+
+        .lost-pass, .terms { text-align: center; font-size: 13px; color: #ccc; margin-top: 15px; }
+        .terms a { color: white; text-decoration: underline; }
+        .hidden { display: none !important; }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* Responsive */
+        @media(max-width: 900px) {
+            .container { flex-direction: column; text-align: center; }
+            .welcome-section { padding-right: 0; margin-bottom: 40px; }
+            .social-icons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="welcome-section">
+        <h1>Welcome <br>-to-<br>RideX TN Pro</h1>
+        <p>
+            Manage your fleet, track real-time analytics, and oversee customer operations 
+            with the industry's most advanced ride-sharing control center.
+        </p>
+
+        <div class="dev-container">
+            <span id="typewriter"></span><span class="cursor">|</span>
+        </div>
+
+        <div class="social-icons">
+            <a href="https://github.com/syogaraj2005" target="_blank"><i class="fab fa-github"></i></a> 
+            <a href="https://www.linkedin.com/in/yogaraj-s2005/" target="_blank"><i class="fab fa-linkedin-in"></i></a>           
+            <a href="https://www.instagram.com/_syr_1024_/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+
+    <div class="auth-panel" id="loginForm">
+        <h2>Sign in</h2>
+        <form method="POST" action="/">
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            
+            <button type="submit">Sign in now</button>
+        </form>
+        <div class="terms">
+            Don't have an account? <span style="color:#ff5722; cursor:pointer;" onclick="showRegister()">Register</span>
+        </div>
+    </div>
+
+    <div class="auth-panel hidden" id="registerForm">
+        <h2>Sign up</h2>
+        <form method="POST" action="/register">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit">Register now</button>
+        </form>
+        <div class="terms">
+            Already have an account? <span style="color:#ff5722; cursor:pointer;" onclick="showLogin()">Login</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // TYPEWRITER EFFECT
+    const text = "Developed by Yogaraj S BE-CSE"
+
+    let index = 0;
+
+    function typeWriter() {
+        const target = document.getElementById("typewriter");
+        if (target && index < text.length) {
+            target.innerHTML += text.charAt(index);
+            index++;
+            setTimeout(typeWriter, 120);
+        }
+    }
+
+    // FORM TOGGLE
+    function showRegister() {
+        document.getElementById("loginForm").classList.add("hidden");
+        document.getElementById("registerForm").classList.remove("hidden");
+    }
+
+    function showLogin() {
+        document.getElementById("registerForm").classList.add("hidden");
+        document.getElementById("loginForm").classList.remove("hidden");
+    }
+
+    // INIT ON LOAD
+    document.addEventListener("DOMContentLoaded", function() {
+        typeWriter();
+    });
+
+    
+</script>
+
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers | RideX TN Pro</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0ea5e9;
+            --accent: #f97316;
+            --bg-body: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-slate: #64748b;
+            --border: #e2e8f0;
+            --success: #22c55e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg-body);
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(14, 165, 233, 0.1) 0, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(249, 115, 22, 0.1) 0, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        /* NAVBAR - Transparent Glass */
+        /* --- NEW FLOATING CAPSULE NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 20px; /* Top-la irundhu chinna gap */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            height: 65px;
+            background: rgba(255, 255, 255, 0.7); /* Modern Glass Effect */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 100px; /* Full capsule shape */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            z-index: 2000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Hover effect for the whole bar */
+        .navbar:hover {
+            width: 92%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 20px;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .navbar-brand span {
+            color: var(--primary);
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .navbar a {
+            color: var(--text-slate);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        /* Active Page Style */
+        .navbar a.active {
+            color: white;
+            background: var(--text-main); /* Black background for active */
+        }
+
+        .divider {
+            height: 15px;
+            width: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            margin: 0 8px;
+        }
+
+        /* Adjust main content padding since nav is now floating */
+        .main { padding-top: 130px !important; }
+
+        @media(max-width: 850px) {
+            .navbar { width: 95%; padding: 0 20px; height: 60px; }
+            .navbar a { font-size: 11px; padding: 8px 12px; }
+            .divider { display: none; }
+        }
+
+        /* MAIN CONTAINER */
+        .main { padding: 110px 30px 60px; display: flex; justify-content: center; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 1100px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+            border: 1px solid white;
+        }
+
+        .header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+
+        /* FORM SECTION */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .input-group { position: relative; }
+        .input-group i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-slate); font-size: 14px; }
+
+        input {
+            width: 100%;
+            padding: 14px 14px 14px 40px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1); }
+
+        .btn-add {
+            grid-column: span 1;
+            background: var(--text-main);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+
+        .btn-add:hover { background: var(--primary); transform: translateY(-2px); box-shadow: 0 10px 15px rgba(14, 165, 233, 0.2); }
+
+        /* SEARCH BAR */
+        .search-container { position: relative; margin-bottom: 20px; }
+        #search { padding-left: 45px; background: #fff; width: 100%; border: 1px solid var(--border); }
+
+        /* TABLE DESIGN */
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+        
+        th {
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-slate);
+            font-weight: 800;
+        }
+
+        td {
+            padding: 18px 20px;
+            background: #fff;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        td:first-child { border-left: 1px solid #f1f5f9; border-radius: 12px 0 0 12px; }
+        td:last-child { border-right: 1px solid #f1f5f9; border-radius: 0 12px 12px 0; }
+
+        tr:hover td { background: #fdfdfd; border-color: var(--primary); }
+
+        /* ACTION BUTTONS */
+        .action-btns { display: flex; gap: 8px; }
+        .btn-edit { color: var(--primary); background: #f0f9ff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .btn-delete { color: #ef4444; background: #fef2f2; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        
+        .btn-edit:hover { background: var(--primary); color: white; }
+        .btn-delete:hover { background: #ef4444; color: white; }
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: white;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    background: black;
+}
+        @media(max-width: 850px){
+            .form-grid { grid-template-columns: 1fr; }
+            .card { padding: 25px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-brand">RideX<span> TN Pro</span></div>
+        
+        <div class="nav-group">
+            <a href="/home">Home</a>
+            <span class="divider"></span>
+            <a href="/tracking">Tracking</a>
+            <span class="divider"></span>
+            <a href="/customers">Customers</a>
+            <span class="divider"></span>
+            <a href="/history">History</a>
+            <span class="divider"></span>
+            <a href="/profile">Profile</a>
+        </div>
+    </nav>
+
+    <div class="main">
+        <div class="card">
+            <div class="header-flex">
+                <h2>Customers 👥</h2>
+                <div style="font-size: 12px; color: var(--success); font-weight: 700;">● SYSTEM ACTIVE</div>
+            </div>
+
+            <div class="form-grid">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input id="name" placeholder="Full Name">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input id="mobile" placeholder="Mobile Number">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-wallet"></i>
+                    <input id="amount" placeholder="Amount (₹)">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input id="location" placeholder="Trip Location">
+                </div>
+                <button class="btn-add" onclick="addUser()">
+                    <i class="fas fa-plus"></i> Add Entry
+                </button>
+            </div>
+
+            <div class="search-container">
+                <i class="fas fa-search" style="position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-slate);"></i>
+                <input id="search" placeholder="Search by name, mobile or location..." onkeyup="searchUser()">
+            </div>
+
+            <div class="table-wrapper">
+                <table id="table">
+                    <tr>
+                        <th>Name</th><th>Mobile</th><th>Amount</th><th>Location</th><th>Action</th>
+                    </tr>
+                    </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 RideX Mobility | Developed by Yogaraj S
+    </footer>
+
+    <script>
+        let allData = [];
+
+        window.onload = function() {
+            loadData();
+            const autoAmount = localStorage.getItem('transferAmount');
+            const autoLocation = localStorage.getItem('transferLocation');
+
+            if (autoAmount && autoLocation) {
+                document.getElementById("amount").value = autoAmount;
+                document.getElementById("location").value = autoLocation;
+                localStorage.removeItem('transferAmount');
+                localStorage.removeItem('transferLocation');
+                console.log("Machi! Data auto-filled.");
+            }
+        };
+
+        function loadData(){
+            fetch('/search_customer?q=')
+            .then(res=>res.json())
+            .then(data=>{
+                allData = data;
+                showTable();
+            });
+        }
+
+        function showTable(){
+            let table = document.getElementById("table");
+            table.innerHTML = `<tr><th>Name</th><th>Mobile</th><th>Amount</th><th>Location</th><th>Action</th></tr>`;
+
+            allData.forEach(r=>{
+                table.innerHTML += `
+                <tr>
+                    <td>${r[0]}</td>
+                    <td>${r[1]}</td>
+                    <td style="color:var(--success)">₹${r[2]}</td>
+                    <td>${r[3]}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-edit" onclick="editUser(this)"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" onclick="deleteUser('${r[1]}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function addUser(){
+            let name = document.getElementById("name").value;
+            let mobile = document.getElementById("mobile").value;
+            let amount = document.getElementById("amount").value;
+            let location = document.getElementById("location").value;
+
+            if(!name || !mobile || !amount || !location){
+                alert("Machi! Ella fields-ayum fill pannu.");
+                return;
+            }
+
+            fetch('/add_customer',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({name, mobile, amount, location})
+            })
+            .then(res=>res.json())
+            .then(()=>{
+                document.getElementById("name").value="";
+                document.getElementById("mobile").value="";
+                document.getElementById("amount").value="";
+                document.getElementById("location").value="";
+                loadData();
+            });
+        }
+
+        function deleteUser(mobile){
+            if(confirm("Machi, confirm-ah delete pannidalaama?")) {
+                fetch('/delete_customer/'+mobile).then(()=>loadData());
+            }
+        }
+
+        function editUser(btn){
+            let row = btn.parentElement.parentElement.parentElement;
+            let cells = row.children;
+            let name = prompt("Edit Name:", cells[0].innerText);
+            let amount = prompt("Edit Amount:", cells[2].innerText.replace('₹',''));
+            let location = prompt("Edit Location:", cells[3].innerText);
+
+            if(name && amount && location) {
+                fetch('/update_customer',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({ name, amount, location, mobile: cells[1].innerText })
+                }).then(()=>loadData());
+            }
+        }
+
+        function searchUser(){
+            let q = document.getElementById("search").value;
+            fetch('/search_customer?q='+q)
+            .then(res=>res.json())
+            .then(data=>{ allData = data; showTable(); });
+        }
+    </script>
+</body>
+</html>

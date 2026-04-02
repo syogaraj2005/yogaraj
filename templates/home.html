@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideX TN Pro | Next-Gen Mobility</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3202/3202926.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #000000;
+            --accent: #38bdf8;
+            --bg: #ffffff;
+            --card-glass: rgba(255, 255, 255, 0.8);
+            --border: #f1f5f9;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); color: var(--primary); overflow-x: hidden; }
+
+        /* --- MODERN NAVBAR --- */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 8%; background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px); position: fixed; width: 100%; top: 0; z-index: 1000;
+            transition: 0.4s;
+        }
+        .navbar.scrolled { padding: 15px 8%; border-bottom: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.02); }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: -1.5px; text-decoration: none; color: #000; }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; align-items: center; gap: 35px; }
+        .nav-links a { text-decoration: none; color: #64748b; font-size: 14px; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #000; }
+        .btn-profile { background: #000; color: #fff !important; padding: 12px 25px; border-radius: 100px; font-weight: 700; }
+
+        /* --- NEW GEN HERO TITLE STYLE --- */
+        #hero-title {
+            font-family: 'Syne', sans-serif; /* High-end geometric font */
+            font-size: clamp(45px, 8.5vw, 85px); 
+            font-weight: 380;
+            line-height: 0.9;
+            letter-spacing: -5px; /* Ultra-tight kerning for mass look */
+            color: #000;
+            margin-bottom: 20px;
+            text-transform: uppercase; /* All caps for that bold vibe */
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+       #hero-title span {
+            font-family: 'Syne', sans-serif;
+            display: block; 
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            background-clip: text; /* Standard property sethutaen */
+            -webkit-background-clip: text; /* Webkit for Chrome/Safari */
+            -webkit-text-fill-color: transparent;
+            color: transparent; /* Fallback for other browsers */
+            letter-spacing: -2px;
+        }
+
+        /* Hover animation - Letters mella spread aagum */
+        #hero-title:hover {
+            letter-spacing: -1px;
+            transform: scale(0.98);
+            filter: blur(0px);
+        }
+
+        /* General body content-ku Outfit font use pannu machi */
+        body, p, a, input {
+            font-family: 'Outfit', sans-serif;
+        }
+        /* --- HERO SECTION WITH MESH GRADIENT --- */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 100px 8% 50px 8%;
+            background-color: #fff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(56, 189, 248, 0.1) 0px, transparent 50%);
+        }
+
+        .hero-content { flex: 1.2; padding-right: 50px; }
+        .hero-content h1 { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -3px; margin-bottom: 25px; }
+        .hero-content p { font-size: 18px; color: #64748b; margin-bottom: 40px; max-width: 550px; line-height: 1.6; }
+        
+        .btn-group { display: flex; gap: 20px; }
+        .btn-main { padding: 18px 35px; background: #000; color: #fff; text-decoration: none; font-weight: 700; border-radius: 100px; transition: 0.4s; display: flex; align-items: center; gap: 10px; }
+        .btn-main:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .btn-secondary { padding: 18px 35px; border: 2px solid #eee; color: #000; text-decoration: none; font-weight: 700; border-radius: 100px; transition: 0.3s; }
+
+        /* --- BENTO BOOKING CARD --- */
+        .booking-slab {
+            flex: 0.8; background: #fff; border: 1px solid var(--border);
+            padding: 40px; border-radius: 32px; box-shadow: 0 40px 80px rgba(0,0,0,0.05);
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        .booking-slab h2 { font-size: 28px; font-weight: 800; margin-bottom: 25px; letter-spacing: -1px; }
+
+        .input-box { position: relative; margin-bottom: 15px; }
+        .input-box i { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--accent); }
+        .input-box input {
+            width: 100%; padding: 18px 18px 18px 55px;
+            background: #f8fafc; border: 1px solid transparent; border-radius: 16px;
+            font-size: 15px; font-weight: 600; outline: none; transition: 0.3s;
+        }
+        .input-box input:focus { background: #fff; border-color: var(--accent); }
+
+        .btn-go {
+            width: 100%; padding: 18px; background: var(--accent); color: #fff;
+            border: none; border-radius: 16px; font-weight: 800; font-size: 16px;
+            cursor: pointer; margin-top: 10px; transition: 0.3s;
+        }
+        .btn-go:hover { background: #000; transform: scale(1.02); }
+
+        /* --- SERVICE GRID --- */
+        .service-row {
+            display: flex; justify-content: center; gap: 20px; padding: 40px 8%;
+            background: #fff; flex-wrap: wrap;
+        }
+        .service-card {
+            background: #fff; border: 1px solid var(--border); padding: 25px 40px;
+            border-radius: 20px; text-align: center; cursor: pointer; transition: 0.4s;
+            flex: 1; min-width: 180px;
+        }
+        .service-card:hover, .service-card.active { border-color: var(--accent); background: #f0f9ff; transform: translateY(-10px); }
+        .service-card i { font-size: 28px; margin-bottom: 12px; color: var(--accent); display: block; }
+        .service-card span { font-size: 14px; font-weight: 700; }
+
+        /* --- FOOTER --- */
+        footer { padding: 40px 8%; background: #000; color: #fff; text-align: center; font-size: 13px; font-weight: 500; }
+
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; padding-top: 140px; text-align: center; }
+            .hero-content { padding-right: 0; margin-bottom: 60px; }
+            .hero-content h1 { font-size: 50px; }
+            .btn-group { justify-content: center; }
+            .booking-slab { width: 100%; animation: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="mainNav">
+        <a href="/profile" class="logo">RideX<span> TN Pro</span></a>
+        <div class="nav-links">
+            <a href="/home" class="active">Home</a>
+            <a href="/tracking">Live Map</a>
+            <a href="/history">History</a>
+            <a href="/profile" class="btn-profile">Profile <i class="fas fa-user-circle"></i></a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+           <h1 id="hero-title">
+                Redefining the <br>
+                <span>way you move</span>
+             </h1>
+            <p>Experience the next generation of logistics and fleet management. Fast, secure, and data-driven mobility across Tamil Nadu.</p>
+            <div class="btn-group">
+                <a href="/tracking" class="btn-main">Get Started <i class="fas fa-arrow-right"></i></a>
+                <a href="/history" class="btn-secondary">View Records</a>
+            </div>
+        </div>
+
+        <div class="booking-slab">
+            <h2 id="card-heading">Plan your trip</h2>
+            <form id="rideForm">
+                <div class="input-box">
+                    <i class="fas fa-circle-notch"></i>
+                    <input type="text" id="pickup" value="Tiruppur" readonly>
+                </div>
+                <div class="input-box">
+                    <i class="fas fa-location-arrow"></i>
+                    <input type="text" id="dropoff" placeholder="Where to?" required>
+                </div>
+                <button type="submit" class="btn-go">Search Ride</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="service-row">
+        <div class="service-card active" data-title="Plan your trip" data-hero="Redefining the way you move">
+            <i class="fas fa-car-side"></i>
+            <span>Ride</span>
+        </div>
+
+        <div class="service-card" data-title="Become a driver" data-hero="Drive more, earn more">
+        <i class="fas fa-car-side"></i> <span>Drive</span>
+        </div>
+        <div class="service-card" data-title="Fastest Delivery" data-hero="Goods delivered instantly">
+            <i class="fas fa-box-open"></i>
+            <span>Freight</span>
+        </div>
+        <div class="service-card" data-title="Business Fleet" data-hero="Enterprise mobility solution">
+            <i class="fas fa-city"></i>
+            <span>Business</span>
+        </div>
+    </div>
+
+    <footer>
+       © 2026 RideX Pro Mobility System | Developed by Yogaraj S.  
+  </footer>
+
+    <script>
+        // 1. NAV SCROLL EFFECT
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            window.scrollY > 50 ? nav.classList.add('scrolled') : nav.classList.remove('scrolled');
+        });
+
+        // 2. DYNAMIC CONTENT SWITCHER
+        const cards = document.querySelectorAll('.service-card');
+        const cardHeading = document.getElementById('card-heading');
+        const heroTitle = document.getElementById('hero-title');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+
+                // Dynamic Text Update
+                cardHeading.style.opacity = '0';
+                heroTitle.style.opacity = '0';
+                
+                setTimeout(() => {
+                    cardHeading.innerText = card.getAttribute('data-title');
+                    heroTitle.innerText = card.getAttribute('data-hero');
+                    cardHeading.style.opacity = '1';
+                    heroTitle.style.opacity = '1';
+                }, 200);
+            });
+        });
+
+        // 3. SUBMIT LOGIC
+        document.getElementById('rideForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const destination = document.getElementById('dropoff').value;
+            alert(`Machi! Calculating the best road route to ${destination}... 🚗💨`);
+            window.location.href = "/tracking";
+        });
+    </script>
+</body>
+</html>
